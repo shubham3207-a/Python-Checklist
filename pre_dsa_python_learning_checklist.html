@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-DSA Python Learning Checklist — Shubham's Roadmap</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp developer icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        python: {
+                            blue: '#3776AB',
+                            blueLight: '#4B8BBE',
+                            yellow: '#FFD43B',
+                            gold: '#FFE873',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom smooth transitions and scrollbar styling */
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .checklist-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .checklist-card:hover {
+            transform: translateY(-1px);
+        }
+        .custom-checkbox {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .custom-checkbox.checked {
+            transform: scale(1.05);
+        }
+        /* Hide scrollbars cleanly on horizontal filter bar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(55, 118, 171, 0.4); }
+            50% { box-shadow: 0 0 0 6px rgba(55, 118, 171, 0); }
+        }
+        .timer-active {
+            animation: pulseGlow 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-python-blue selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-python-blue to-blue-700 flex items-center justify-center shadow-md shadow-python-blue/20 text-white shrink-0">
+                    <i class="fa-brands fa-python text-2xl text-python-yellow"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-bold text-base sm:text-lg tracking-tight leading-tight">Pre-DSA Python Checklist</h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-python-blue/10 text-python-blue dark:bg-python-blue/20 dark:text-sky-300 border border-python-blue/20">
+                            6 Hrs/Day Plan
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Shubham's Foundation Roadmap • 24-Day Sprint</p>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2">
+                <!-- Study Timer & 30/70 Guide Trigger -->
+                <button id="openStudyModalBtn" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-python-yellow border border-amber-500/30 transition cursor-pointer" title="6-Hour Study Timer & 30/70 Rule">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span id="navTimerDisplay" class="font-mono">02:00:00</span>
+                    <span class="hidden md:inline text-xs opacity-80">• Study Timer</span>
+                </button>
+
+                <!-- Add Custom Task -->
+                <button id="openAddTaskBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-python-blue hover:bg-blue-600 text-white shadow-sm transition cursor-pointer" title="Add Custom Topic">
+                    <i class="fa-solid fa-plus"></i>
+                    <span class="hidden sm:inline">Add Topic</span>
+                </button>
+
+                <!-- Backup / Data Menu -->
+                <div class="relative">
+                    <button id="dataMenuBtn" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition cursor-pointer" title="Backup, Restore or Reset">
+                        <i class="fa-solid fa-sliders"></i>
+                    </button>
+                    <!-- Dropdown -->
+                    <div id="dataMenuDropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 py-1.5 z-40">
+                        <div class="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Progress & Backup</p>
+                        </div>
+                        <button id="exportJsonBtn" class="w-full text-left px-3.5 py-2.5 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition">
+                            <i class="fa-solid fa-download text-python-blue w-4"></i>
+                            <span>Export Backup (.json)</span>
+                        </button>
+                        <label class="w-full text-left px-3.5 py-2.5 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition cursor-pointer">
+                            <i class="fa-solid fa-upload text-emerald-500 w-4"></i>
+                            <span>Import Backup (.json)</span>
+                            <input type="file" id="importJsonInput" accept=".json" class="hidden">
+                        </label>
+                        <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+                        <button id="openResetModalBtn" class="w-full text-left px-3.5 py-2.5 text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-2.5 transition">
+                            <i class="fa-solid fa-rotate-left w-4"></i>
+                            <span>Reset All Progress</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggleBtn" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition cursor-pointer" title="Toggle Dark/Light Mode">
+                    <i id="themeIcon" class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Overall Progress & Stage Breakdown Card -->
+        <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Overall Readiness Before DSA</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold">
+                        <span id="completedCountText">0</span> of <span id="totalCountText">15</span> Topics Mastered
+                    </h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <span id="overallPercentText" class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-python-blue to-sky-400 bg-clip-text text-transparent">0%</span>
+                        <p id="motivationalBadge" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Day 1: Let's build momentum!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Progress Bar -->
+            <div class="w-full h-3.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-200/60 dark:border-slate-700/60">
+                <div id="overallProgressBar" class="h-full rounded-full bg-gradient-to-r from-python-blue via-sky-500 to-python-yellow transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+
+            <!-- 4 Mini Stage Progress Cards -->
+            <div id="stageSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Filter Tabs & Search Controls -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Stage Filter Pills -->
+            <div id="stageFilterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Search & Hide Completed Toggle -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                <div class="relative flex-1 sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="searchInput" placeholder="Search topics, methods, keywords..." class="w-full pl-9 pr-8 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-python-blue/50 focus:border-python-blue transition">
+                    <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <button id="toggleHideCompletedBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition cursor-pointer shrink-0">
+                    <i id="hideCompletedIcon" class="fa-regular fa-eye"></i>
+                    <span id="hideCompletedText">Hide Completed</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Checklist Items Container -->
+        <section id="checklistContainer" class="space-y-6 pb-8">
+            <!-- Populated dynamically via JS -->
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>Progress auto-saves locally in your browser. Export a <span class="font-mono text-python-blue dark:text-sky-400">.json</span> backup anytime.</p>
+            <p class="font-medium">Target: Master Basics & OOP → Transition to DSA & Big-O</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS & TOASTS ==================== -->
+
+    <!-- 1. Study Note Modal -->
+    <div id="noteModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl transform transition-all">
+            <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-python-blue dark:text-sky-400">Personal Study Notes & Links</span>
+                    <h3 id="noteModalTitle" class="text-base sm:text-lg font-bold mt-0.5">Topic Title</h3>
+                </div>
+                <button class="close-modal p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
+                Jot down key takeaways, tricky edge cases, or paste links to your GitHub practice scripts / docs.
+            </p>
+            <textarea id="noteTextarea" rows="5" placeholder="e.g., Remember: list.sort() mutates in-place & returns None, while sorted(list) returns a new list. Practice file: github.com/shubham/day11_lists.py" class="w-full rounded-xl p-3 text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-python-blue/50 focus:border-python-blue font-mono"></textarea>
+            <div class="flex items-center justify-between gap-2 mt-4">
+                <button id="deleteNoteBtn" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                    Clear Note
+                </button>
+                <div class="flex items-center gap-2">
+                    <button class="close-modal px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        Cancel
+                    </button>
+                    <button id="saveNoteBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-python-blue hover:bg-blue-600 text-white shadow-sm transition">
+                        Save Note
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Add Custom Topic Modal -->
+    <div id="addTaskModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle text-python-blue"></i>
+                    <span>Add Custom Checklist Topic</span>
+                </h3>
+                <button class="close-modal p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="addTaskForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Stage</label>
+                    <select id="customTaskStage" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-python-blue/50">
+                        <option value="stage-1">Stage 1: Setup & Core Syntax (Days 1–4)</option>
+                        <option value="stage-2">Stage 2: Control Flow & Functions (Days 5–10)</option>
+                        <option value="stage-3">Stage 3: Built-in Data Structures (Days 11–16)</option>
+                        <option value="stage-4">Stage 4: OOP, Files & Pythonic Habits (Days 17–24)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Topic Title *</label>
+                    <input type="text" id="customTaskLabel" required placeholder="e.g., Build CLI Expense Tracker Mini-Project" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-python-blue/50">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Sub-topics / Details</label>
+                    <input type="text" id="customTaskSubline" placeholder="e.g., Use functions, dicts, JSON file persistence, push to GitHub" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-python-blue/50 font-mono">
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" class="close-modal px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-python-blue hover:bg-blue-600 text-white shadow-sm transition">
+                        Add to Checklist
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. 6-Hour Daily Study Block Timer & 30/70 Rule Modal -->
+    <div id="studyModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                        <i class="fa-solid fa-bolt text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold">Daily 6-Hour Focus Blocks</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">30% Reading/Docs (~1.8h) • 70% Hands-On Coding (~4.2h)</p>
+                    </div>
+                </div>
+                <button class="close-modal p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Timer Display -->
+            <div id="timerCard" class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 text-center mb-4">
+                <span id="activeBlockBadge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-python-blue/15 text-python-blue dark:text-sky-300 mb-2">
+                    Block 1: Learn & Concept Mastery (2 Hours)
+                </span>
+                <div id="modalTimerDisplay" class="text-4xl sm:text-5xl font-mono font-extrabold tracking-wider my-2 text-slate-900 dark:text-white">
+                    02:00:00
+                </div>
+                <div class="flex items-center justify-center gap-2.5 mt-4">
+                    <button id="timerStartPauseBtn" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm flex items-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Start Focus</span>
+                    </button>
+                    <button id="timerResetBtn" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preset 6-Hour Daily Split Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+                <button data-mins="110" data-label="Block 1: Learn & Docs (30% Rule • 1h 50m)" class="preset-block-btn text-left p-3 rounded-xl border border-python-blue bg-python-blue/5 dark:bg-python-blue/10 transition cursor-pointer">
+                    <div class="text-xs font-bold text-python-blue dark:text-sky-300">Block 1 • 1h 50m</div>
+                    <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Read Docs & Watch Lesson (30%)</div>
+                </button>
+                <button data-mins="160" data-label="Block 2: Pure Coding Practice (2h 40m)" class="preset-block-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-python-blue/50 transition cursor-pointer">
+                    <div class="text-xs font-bold text-amber-600 dark:text-python-yellow">Block 2 • 2h 40m</div>
+                    <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Solve Logic Problems (No Videos)</div>
+                </button>
+                <button data-mins="90" data-label="Block 3: Mini-Project & Git Push (1h 30m)" class="preset-block-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-python-blue/50 transition cursor-pointer">
+                    <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Block 3 • 1h 30m</div>
+                    <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Build CLI App + GitHub Commit</div>
+                </button>
+            </div>
+
+            <!-- 30/70 Rule Quick Tip -->
+            <div class="rounded-xl bg-amber-500/10 border border-amber-500/20 p-3 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2.5">
+                <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
+                <div>
+                    <strong>Anti-Tutorial-Hell Rule:</strong> Close tutorials during Blocks 2 & 3. Write code from a blank editor, read error tracebacks carefully, and push your daily exercises to GitHub.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Reset Confirmation Modal -->
+    <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+            <div class="w-11 h-11 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
+                <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold">Reset All Checklist Progress?</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
+                This will uncheck all completed topics, remove any custom topics, and clear your saved study notes. Consider exporting a JSON backup first.
+            </p>
+            <div class="flex items-center justify-end gap-2 mt-5">
+                <button class="close-modal px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    Cancel
+                </button>
+                <button id="confirmResetBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition">
+                    Yes, Reset Everything
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toastMessage">Saved!</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DEFAULT DATA & STATE CONFIGURATION
+        // ==========================================
+        const STORAGE_KEY = 'shubham_pre_dsa_python_checklist_v1';
+        const THEME_KEY = 'shubham_checklist_theme_v1';
+
+        const STAGES = [
+            {
+                id: 'stage-1',
+                shortTitle: 'Stage 1: Setup & Syntax',
+                fullTitle: 'Stage 1: Setup & Core Syntax',
+                days: 'Days 1–4',
+                badgeColor: 'text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/20',
+                barColor: 'bg-sky-500',
+                dsaTip: 'Integer division (//), modulo (%), slicing (s[::-1]), and ord()/chr() power early string & math problems.'
+            },
+            {
+                id: 'stage-2',
+                shortTitle: 'Stage 2: Control & Functions',
+                fullTitle: 'Stage 2: Control Flow & Functions',
+                days: 'Days 5–10',
+                badgeColor: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
+                barColor: 'bg-indigo-500',
+                dsaTip: 'Loops drive array traversals, while call-stack recursion prepares you for trees and backtracking.'
+            },
+            {
+                id: 'stage-3',
+                shortTitle: 'Stage 3: Data Structures',
+                fullTitle: 'Stage 3: Built-in Data Structures',
+                days: 'Days 11–16',
+                badgeColor: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
+                barColor: 'bg-amber-500',
+                dsaTip: 'Critical Bridge: list, dict, set, and deque are the exact building blocks for stacks, queues, hash maps & BFS.'
+            },
+            {
+                id: 'stage-4',
+                shortTitle: 'Stage 4: OOP & Pythonic',
+                fullTitle: 'Stage 4: OOP, Files & Pythonic Habits',
+                days: 'Days 17–24',
+                badgeColor: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+                barColor: 'bg-emerald-500',
+                dsaTip: 'Linked lists, trees, and graphs on LeetCode use Python class Node objects with __init__ and self.'
+            }
+        ];
+
+        const DEFAULT_ITEMS = [
+            // Stage 1
+            {
+                id: '1',
+                stageId: 'stage-1',
+                label: 'Install Python (3.13/3.14), VS Code, and Git',
+                subline: 'Verify python --version and git --version in terminal',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '2',
+                stageId: 'stage-1',
+                label: 'Master variables, data types, and type casting',
+                subline: 'int, float, str, bool, None, type(), isinstance()',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '3',
+                stageId: 'stage-1',
+                label: 'Learn input/output, f-strings, and operators',
+                subline: 'Arithmetic (//, %, **), comparison, logical (and, or, not), membership (in)',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '4',
+                stageId: 'stage-1',
+                label: 'Practice string indexing, slicing, and core methods',
+                subline: 'split(), join(), strip(), replace(), find(), isalpha(), isdigit()',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            // Stage 2
+            {
+                id: '5',
+                stageId: 'stage-2',
+                label: 'Write clean conditional logic (if / elif / else)',
+                subline: 'Nested conditions, truthy/falsy values, ternary expressions',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '6',
+                stageId: 'stage-2',
+                label: 'Master for loops, while loops, and loop helpers',
+                subline: 'range(), break, continue, enumerate(), zip(), nested loops',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '7',
+                stageId: 'stage-2',
+                label: 'Build modular functions with parameters & return values',
+                subline: 'Default args, *args, **kwargs, local vs global scope, basic type hints',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '8',
+                stageId: 'stage-2',
+                label: 'Understand recursion fundamentals',
+                subline: 'Base case vs recursive case, call stack tracing (factorial, Fibonacci)',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            // Stage 3
+            {
+                id: '9',
+                stageId: 'stage-3',
+                label: "Master Lists (Python's dynamic arrays)",
+                subline: 'append, pop, insert, slicing, sorting (sort vs sorted + key), mutability',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '10',
+                stageId: 'stage-3',
+                label: 'Learn Tuples and Sets',
+                subline: 'Tuple unpacking & immutability; Set union, intersection, O(1) lookup',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '11',
+                stageId: 'stage-3',
+                label: 'Master Dictionaries (Hash Maps)',
+                subline: 'get(), keys(), values(), items(), frequency counting, nested dicts',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '12',
+                stageId: 'stage-3',
+                label: 'Use the collections module essentials',
+                subline: 'Counter, defaultdict, and deque (essential for DSA queues/BFS)',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            // Stage 4
+            {
+                id: '13',
+                stageId: 'stage-4',
+                label: 'Write List, Dict, and Set Comprehensions + Lambda',
+                subline: 'Filter/transform data cleanly, map(), filter(), any(), all()',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '14',
+                stageId: 'stage-4',
+                label: 'Learn Object-Oriented Programming (OOP) in Python',
+                subline: 'Classes, objects, __init__, self, inheritance, dunder methods (__str__, __repr__)',
+                checked: false,
+                note: '',
+                isCustom: false
+            },
+            {
+                id: '15',
+                stageId: 'stage-4',
+                label: 'Practice Exception Handling, File I/O, and Modules',
+                subline: 'try/except/finally, with open() for TXT/CSV/JSON, venv, pip, GitHub pushes',
+                checked: false,
+                note: '',
+                isCustom: false
+            }
+        ];
+
+        // Application State
+        let state = {
+            items: [],
+            activeStage: 'all',
+            searchQuery: '',
+            hideCompleted: false,
+            activeNoteItemId: null
+        };
+
+        // Timer State
+        let timerState = {
+            totalSeconds: 110 * 60, // Default Block 1: 1h 50m (30% rule)
+            remainingSeconds: 110 * 60,
+            isRunning: false,
+            intervalId: null,
+            label: 'Block 1: Learn & Docs (30% Rule • 1h 50m)'
+        };
+
+        // ==========================================
+        // 2. PERSISTENCE & INITIALIZATION
+        // ==========================================
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        state.items = parsed;
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to load checklist from localStorage:', err);
+            }
+            state.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+            saveState();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+            } catch (err) {
+                console.error('Failed to save checklist to localStorage:', err);
+                showToast('Warning: Could not save to browser storage.', 'error');
+            }
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+            applyTheme(isDark);
+        }
+
+        function applyTheme(isDark) {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (isDark) {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-sun';
+            } else {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon';
+            }
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        }
+
+        // ==========================================
+        // 3. UI RENDERING FUNCTIONS
+        // ==========================================
+        function renderAll() {
+            renderProgressDashboard();
+            renderFilterTabs();
+            renderChecklist();
+        }
+
+        function renderProgressDashboard() {
+            const total = state.items.length;
+            const completed = state.items.filter(i => i.checked).length;
+            const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            document.getElementById('completedCountText').textContent = completed;
+            document.getElementById('totalCountText').textContent = total;
+            document.getElementById('overallPercentText').textContent = `${pct}%`;
+            document.getElementById('overallProgressBar').style.width = `${pct}%`;
+
+            // Dynamic motivational status
+            const badge = document.getElementById('motivationalBadge');
+            if (pct === 0) badge.textContent = "Day 1: Let's build momentum!";
+            else if (pct < 25) badge.textContent = "Great start! Keep up the 6-hour streak.";
+            else if (pct < 50) badge.textContent = "Solid rhythm! Core logic is clicking.";
+            else if (pct < 80) badge.textContent = "Over halfway! Data structures unlocked.";
+            else if (pct < 100) badge.textContent = "Final stretch! Almost ready for DSA.";
+            else badge.textContent = "100% Complete! Ready for Big-O & DSA!";
+
+            // Render 4 stage mini progress cards
+            const grid = document.getElementById('stageSummaryGrid');
+            grid.innerHTML = STAGES.map(stage => {
+                const stageItems = state.items.filter(i => i.stageId === stage.id);
+                const sTotal = stageItems.length;
+                const sDone = stageItems.filter(i => i.checked).length;
+                const sPct = sTotal === 0 ? 0 : Math.round((sDone / sTotal) * 100);
+                const isSelected = state.activeStage === stage.id;
+
+                return `
+                    <button onclick="selectStageFilter('${stage.id}')" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${
+                        isSelected
+                            ? 'bg-python-blue/5 dark:bg-python-blue/15 border-python-blue ring-1 ring-python-blue/40'
+                            : 'bg-slate-50/80 dark:bg-slate-950/60 border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                    }">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-xs font-bold truncate">${stage.shortTitle}</span>
+                            <span class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">${sDone}/${sTotal}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 mb-2">${stage.days} • ${sPct}%</div>
+                        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full ${stage.barColor} rounded-full transition-all duration-500" style="width: ${sPct}%"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderFilterTabs() {
+            const container = document.getElementById('stageFilterTabs');
+            const tabs = [
+                { id: 'all', label: 'All Stages' },
+                ...STAGES.map(s => ({ id: s.id, label: s.fullTitle }))
+            ];
+
+            container.innerHTML = tabs.map(tab => {
+                const active = state.activeStage === tab.id;
+                return `
+                    <button onclick="selectStageFilter('${tab.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+                        active
+                            ? 'bg-python-blue text-white shadow-sm'
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }">
+                        ${tab.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklistContainer');
+            const query = state.searchQuery.trim().toLowerCase();
+
+            // Filter stages to display
+            const visibleStages = state.activeStage === 'all'
+                ? STAGES
+                : STAGES.filter(s => s.id === state.activeStage);
+
+            let totalRenderedItems = 0;
+
+            const htmlBlocks = visibleStages.map(stage => {
+                let items = state.items.filter(item => item.stageId === stage.id);
+
+                if (state.hideCompleted) {
+                    items = items.filter(item => !item.checked);
+                }
+
+                if (query) {
+                    items = items.filter(item =>
+                        item.label.toLowerCase().includes(query) ||
+                        item.subline.toLowerCase().includes(query) ||
+                        (item.note && item.note.toLowerCase().includes(query))
+                    );
+                }
+
+                totalRenderedItems += items.length;
+
+                if (items.length === 0) return '';
+
+                const stageAllItems = state.items.filter(i => i.stageId === stage.id);
+                const stageCompletedCount = stageAllItems.filter(i => i.checked).length;
+
+                return `
+                    <div class="space-y-3">
+                        <!-- Stage Header -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h3 class="text-base sm:text-lg font-bold tracking-tight">${stage.fullTitle}</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${stage.badgeColor}">
+                                    ${stage.days}
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                                ${stageCompletedCount} of ${stageAllItems.length} completed
+                            </span>
+                        </div>
+
+                        <!-- Why It Matters for DSA Callout -->
+                        <div class="rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800/80 px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                            <i class="fa-solid fa-code-branch text-python-blue dark:text-sky-400 mt-0.5"></i>
+                            <span><strong class="text-slate-800 dark:text-slate-200">DSA Bridge:</strong> ${stage.dsaTip}</span>
+                        </div>
+
+                        <!-- Items List -->
+                        <div class="space-y-2.5">
+                            ${items.map((item, idx) => renderChecklistItemCard(item, idx)).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (totalRenderedItems === 0) {
+                container.innerHTML = `
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-filter-circle-xmark text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-base">No matching topics found</h4>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+                            Try clearing your search filter, switching stages, or toggling "Hide Completed" off.
+                        </p>
+                        <button onclick="clearFilters()" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-python-blue text-white hover:bg-blue-600 transition cursor-pointer">
+                            Reset Filters
+                        </button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = htmlBlocks;
+            }
+        }
+
+        function renderChecklistItemCard(item) {
+            const hasNote = item.note && item.note.trim().length > 0;
+            return `
+                <div class="checklist-card group rounded-2xl border p-4 flex items-start gap-3.5 ${
+                    item.checked
+                        ? 'bg-slate-50/70 dark:bg-slate-900/40 border-slate-200/70 dark:border-slate-800/60'
+                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-xs hover:border-python-blue/40 dark:hover:border-python-blue/40'
+                }">
+                    <!-- Custom Animated Checkbox -->
+                    <button onclick="toggleItem('${item.id}')" aria-label="Mark topic complete" class="custom-checkbox mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 cursor-pointer ${
+                        item.checked
+                            ? 'checked bg-emerald-500 border-emerald-500 text-white shadow-sm shadow-emerald-500/20'
+                            : 'border-slate-300 dark:border-slate-600 hover:border-python-blue dark:hover:border-sky-400 bg-transparent'
+                    }">
+                        ${item.checked ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                    </button>
+
+                    <!-- Content Area -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span onclick="toggleItem('${item.id}')" class="font-semibold text-sm sm:text-base cursor-pointer select-none transition ${
+                                item.checked
+                                    ? 'line-through text-slate-400 dark:text-slate-500'
+                                    : 'text-slate-900 dark:text-slate-100'
+                            }">
+                                ${escapeHtml(item.label)}
+                            </span>
+                            ${item.isCustom ? `
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-600 dark:text-python-yellow">
+                                    Custom
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        ${item.subline ? `
+                            <p class="mt-1.5 text-xs font-mono leading-relaxed break-words ${
+                                item.checked
+                                    ? 'text-slate-400 dark:text-slate-500'
+                                    : 'text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-slate-200/50 dark:border-slate-800/80 inline-block max-w-full'
+                            }">
+                                ${escapeHtml(item.subline)}
+                            </p>
+                        ` : ''}
+
+                        <!-- Saved Study Note Preview -->
+                        ${hasNote ? `
+                            <div onclick="openNoteModal('${item.id}')" class="mt-2.5 p-2.5 rounded-xl bg-amber-500/10 dark:bg-amber-500/10 border border-amber-500/25 text-xs text-slate-700 dark:text-amber-100/90 flex items-start gap-2 cursor-pointer hover:bg-amber-500/15 transition">
+                                <i class="fa-solid fa-note-sticky text-amber-500 mt-0.5 shrink-0"></i>
+                                <span class="whitespace-pre-wrap break-words font-mono text-[11px]">${escapeHtml(item.note)}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Right Action Buttons (Note & Delete Custom) -->
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="openNoteModal('${item.id}')" title="${hasNote ? 'Edit Study Note' : 'Add Study Note / Link'}" class="p-2 rounded-xl text-xs transition cursor-pointer ${
+                            hasNote
+                                ? 'text-amber-600 dark:text-python-yellow bg-amber-500/10 hover:bg-amber-500/20'
+                                : 'text-slate-400 hover:text-python-blue dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        }">
+                            <i class="fa-regular fa-note-sticky text-sm"></i>
+                        </button>
+                        ${item.isCustom ? `
+                            <button onclick="deleteCustomItem('${item.id}')" title="Delete Custom Topic" class="p-2 rounded-xl text-xs text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer">
+                                <i class="fa-regular fa-trash-can text-sm"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 4. INTERACTIVE ACTIONS
+        // ==========================================
+        window.toggleItem = function(id) {
+            const item = state.items.find(i => i.id === id);
+            if (!item) return;
+            item.checked = !item.checked;
+            saveState();
+            renderAll();
+            if (item.checked) {
+                showToast('Topic marked complete! Keep going.');
+            }
+        };
+
+        window.selectStageFilter = function(stageId) {
+            state.activeStage = stageId;
+            renderAll();
+        };
+
+        window.clearFilters = function() {
+            state.activeStage = 'all';
+            state.searchQuery = '';
+            state.hideCompleted = false;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            updateHideCompletedButtonUI();
+            renderAll();
+        };
+
+        window.deleteCustomItem = function(id) {
+            state.items = state.items.filter(i => i.id !== id);
+            saveState();
+            renderAll();
+            showToast('Custom topic removed.');
+        };
+
+        // Note Modal Handlers
+        window.openNoteModal = function(id) {
+            const item = state.items.find(i => i.id === id);
+            if (!item) return;
+            state.activeNoteItemId = id;
+            document.getElementById('noteModalTitle').textContent = item.label;
+            document.getElementById('noteTextarea').value = item.note || '';
+            document.getElementById('noteModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('noteTextarea').focus(), 50);
+        };
+
+        function saveNote() {
+            const item = state.items.find(i => i.id === state.activeNoteItemId);
+            if (!item) return;
+            item.note = document.getElementById('noteTextarea').value.trim();
+            saveState();
+            closeAllModals();
+            renderChecklist();
+            showToast('Study note saved!');
+        }
+
+        function deleteNote() {
+            const item = state.items.find(i => i.id === state.activeNoteItemId);
+            if (!item) return;
+            item.note = '';
+            saveState();
+            closeAllModals();
+            renderChecklist();
+            showToast('Study note cleared.');
+        }
+
+        // Add Custom Topic Handler
+        function handleAddTask(e) {
+            e.preventDefault();
+            const stageId = document.getElementById('customTaskStage').value;
+            const label = document.getElementById('customTaskLabel').value.trim();
+            const subline = document.getElementById('customTaskSubline').value.trim();
+
+            if (!label) return;
+
+            const newItem = {
+                id: 'custom-' + Date.now(),
+                stageId,
+                label,
+                subline,
+                checked: false,
+                note: '',
+                isCustom: true
+            };
+
+            state.items.push(newItem);
+            saveState();
+            document.getElementById('addTaskForm').reset();
+            closeAllModals();
+            renderAll();
+            showToast('Custom topic added to your roadmap!');
+        }
+
+        // Export & Import JSON Backup
+        function exportBackup() {
+            const payload = {
+                app: 'Pre-DSA Python Learning Checklist',
+                exportedAt: new Date().toISOString(),
+                items: state.items
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `python-checklist-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            closeDropdown();
+            showToast('Backup exported as JSON!');
+        }
+
+        function importBackup(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                try {
+                    const parsed = JSON.parse(event.target.result);
+                    const importedItems = Array.isArray(parsed) ? parsed : parsed.items;
+                    if (!Array.isArray(importedItems) || importedItems.length === 0) {
+                        throw new Error('Invalid backup format');
+                    }
+                    state.items = importedItems;
+                    saveState();
+                    renderAll();
+                    closeDropdown();
+                    showToast('Progress restored from backup!');
+                } catch (err) {
+                    showToast('Invalid JSON backup file.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function resetAllProgress() {
+            state.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+            saveState();
+            closeAllModals();
+            renderAll();
+            showToast('All progress has been reset.');
+        }
+
+        // ==========================================
+        // 5. 6-HOUR FOCUS BLOCK TIMER LOGIC
+        // ==========================================
+        function formatTime(sec) {
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = sec % 60;
+            return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+        }
+
+        function updateTimerDisplays() {
+            const formatted = formatTime(timerState.remainingSeconds);
+            document.getElementById('navTimerDisplay').textContent = formatted;
+            document.getElementById('modalTimerDisplay').textContent = formatted;
+            document.getElementById('activeBlockBadge').textContent = timerState.label;
+
+            const startBtn = document.getElementById('timerStartPauseBtn');
+            const navBtn = document.getElementById('openStudyModalBtn');
+
+            if (timerState.isRunning) {
+                startBtn.innerHTML = '<i class="fa-solid fa-pause"></i><span>Pause</span>';
+                startBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm flex items-center gap-2 transition cursor-pointer';
+                navBtn.classList.add('timer-active');
+            } else {
+                startBtn.innerHTML = '<i class="fa-solid fa-play"></i><span>Start Focus</span>';
+                startBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm flex items-center gap-2 transition cursor-pointer';
+                navBtn.classList.remove('timer-active');
+            }
+        }
+
+        function toggleTimer() {
+            if (timerState.isRunning) {
+                clearInterval(timerState.intervalId);
+                timerState.isRunning = false;
+            } else {
+                if (timerState.remainingSeconds <= 0) {
+                    timerState.remainingSeconds = timerState.totalSeconds;
+                }
+                timerState.isRunning = true;
+                timerState.intervalId = setInterval(() => {
+                    if (timerState.remainingSeconds > 0) {
+                        timerState.remainingSeconds--;
+                        updateTimerDisplays();
+                    } else {
+                        clearInterval(timerState.intervalId);
+                        timerState.isRunning = false;
+                        updateTimerDisplays();
+                        showToast('Focus block completed! Take a 10-min break.');
+                    }
+                }, 1000);
+            }
+            updateTimerDisplays();
+        }
+
+        function resetTimer() {
+            clearInterval(timerState.intervalId);
+            timerState.isRunning = false;
+            timerState.remainingSeconds = timerState.totalSeconds;
+            updateTimerDisplays();
+        }
+
+        function selectPresetBlock(mins, label, btnEl) {
+            clearInterval(timerState.intervalId);
+            timerState.isRunning = false;
+            timerState.totalSeconds = mins * 60;
+            timerState.remainingSeconds = mins * 60;
+            timerState.label = label;
+
+            document.querySelectorAll('.preset-block-btn').forEach(b => {
+                b.className = 'preset-block-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-python-blue/50 transition cursor-pointer';
+            });
+            btnEl.className = 'preset-block-btn text-left p-3 rounded-xl border border-python-blue bg-python-blue/5 dark:bg-python-blue/10 transition cursor-pointer';
+
+            updateTimerDisplays();
+        }
+
+        // ==========================================
+        // 6. HELPERS & EVENT LISTENERS
+        // ==========================================
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        let toastTimeout = null;
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            const text = document.getElementById('toastMessage');
+
+            text.textContent = msg;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-emerald-400';
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        function closeAllModals() {
+            document.getElementById('noteModal').classList.add('hidden');
+            document.getElementById('addTaskModal').classList.add('hidden');
+            document.getElementById('studyModal').classList.add('hidden');
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        function closeDropdown() {
+            document.getElementById('dataMenuDropdown').classList.add('hidden');
+        }
+
+        function updateHideCompletedButtonUI() {
+            const icon = document.getElementById('hideCompletedIcon');
+            const text = document.getElementById('hideCompletedText');
+            if (state.hideCompleted) {
+                icon.className = 'fa-regular fa-eye-slash text-python-blue';
+                text.textContent = 'Show Completed';
+            } else {
+                icon.className = 'fa-regular fa-eye';
+                text.textContent = 'Hide Completed';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadState();
+            renderAll();
+            updateTimerDisplays();
+
+            // Theme toggle
+            document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                const isCurrentlyDark = document.documentElement.classList.contains('dark');
+                applyTheme(!isCurrentlyDark);
+            });
+
+            // Dropdown menu toggle
+            const dataBtn = document.getElementById('dataMenuBtn');
+            const dropdown = document.getElementById('dataMenuDropdown');
+            dataBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdown.classList.toggle('hidden');
+            });
+            document.addEventListener('click', () => closeDropdown());
+
+            // Search input
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+                renderChecklist();
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                state.searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderChecklist();
+            });
+
+            // Hide Completed toggle
+            document.getElementById('toggleHideCompletedBtn').addEventListener('click', () => {
+                state.hideCompleted = !state.hideCompleted;
+                updateHideCompletedButtonUI();
+                renderChecklist();
+            });
+
+            // Modals open buttons
+            document.getElementById('openAddTaskBtn').addEventListener('click', () => {
+                document.getElementById('addTaskModal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('customTaskLabel').focus(), 50);
+            });
+
+            document.getElementById('openStudyModalBtn').addEventListener('click', () => {
+                document.getElementById('studyModal').classList.remove('hidden');
+            });
+
+            document.getElementById('openResetModalBtn').addEventListener('click', () => {
+                closeDropdown();
+                document.getElementById('resetModal').classList.remove('hidden');
+            });
+
+            // Close modal buttons & backdrop clicks
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', closeAllModals);
+            });
+            ['noteModal', 'addTaskModal', 'studyModal', 'resetModal'].forEach(modalId => {
+                const el = document.getElementById(modalId);
+                el.addEventListener('click', (e) => {
+                    if (e.target === el) closeAllModals();
+                });
+            });
+
+            // Save / delete note
+            document.getElementById('saveNoteBtn').addEventListener('click', saveNote);
+            document.getElementById('deleteNoteBtn').addEventListener('click', deleteNote);
+
+            // Add custom task form
+            document.getElementById('addTaskForm').addEventListener('submit', handleAddTask);
+
+            // Backup & Reset
+            document.getElementById('exportJsonBtn').addEventListener('click', exportBackup);
+            document.getElementById('importJsonInput').addEventListener('change', importBackup);
+            document.getElementById('confirmResetBtn').addEventListener('click', resetAllProgress);
+
+            // Study Timer controls
+            document.getElementById('timerStartPauseBtn').addEventListener('click', toggleTimer);
+            document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+            document.querySelectorAll('.preset-block-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectPresetBlock(Number(btn.dataset.mins), btn.dataset.label, btn);
+                });
+            });
+
+            // Escape key closes modals
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeAllModals();
+            });
+        });
+    </script>
+</body>
+</html>
